@@ -64,6 +64,9 @@ public class Principal {
         json = apiUsage.getData(ADRESS + vehicle + "/marcas/" + bChoose + "/modelos");
         DataModel models = convertData.getData(json, DataModel.class);
 
-
+        models.models()
+                .forEach(m ->{
+                    System.out.println("Code: " + m.code() + " Name: " + m.nome());
+                });
     }
 }
