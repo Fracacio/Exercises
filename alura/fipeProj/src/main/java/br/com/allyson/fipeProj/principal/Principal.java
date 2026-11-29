@@ -1,5 +1,6 @@
 package br.com.allyson.fipeProj.principal;
 
+import br.com.allyson.fipeProj.model.DataModel;
 import br.com.allyson.fipeProj.model.DataVehicle;
 import br.com.allyson.fipeProj.service.ApiUsage;
 import br.com.allyson.fipeProj.service.ConvertData;
@@ -7,6 +8,7 @@ import tools.jackson.core.type.TypeReference;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Scanner;
 
 public class Principal {
@@ -54,5 +56,14 @@ public class Principal {
         List<DataVehicle> vehicles = convertData.getData(json, vehicleList);
 
         vehicles.forEach(System.out::println);
+
+
+        System.out.println("Write down the vehicle`s brand code you want to know about");
+        String bChoose = scanner.nextLine();
+
+        json = apiUsage.getData(ADRESS + vehicle + "/marcas/" + bChoose + "/modelos");
+        DataModel models = convertData.getData(json, DataModel.class);
+
+
     }
 }
