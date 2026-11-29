@@ -68,5 +68,14 @@ public class Principal {
                 .forEach(m ->{
                     System.out.println("Code: " + m.code() + " Name: " + m.nome());
                 });
+
+        System.out.println("Type an excerpt from the vehicle`s name");
+        String vNameExcerpt = scanner.nextLine();
+
+        models.models().stream()
+                .filter(m -> m.nome().toLowerCase().contains(vNameExcerpt.toLowerCase()))
+                .forEach(m ->{
+                    System.out.println("Code: " + m.code() + " Name: " + m.nome());
+                });
     }
 }
