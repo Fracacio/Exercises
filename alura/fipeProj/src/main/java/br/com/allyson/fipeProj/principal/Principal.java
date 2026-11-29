@@ -1,8 +1,17 @@
 package br.com.allyson.fipeProj.principal;
 
+import br.com.allyson.fipeProj.model.DataVehicle;
+import br.com.allyson.fipeProj.service.ApiUsage;
+import br.com.allyson.fipeProj.service.ConvertData;
+import tools.jackson.core.type.TypeReference;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Principal {
+    private ApiUsage apiUsage = new ApiUsage();
+    private ConvertData convertData = new ConvertData();
 
     private final String ADRESS;
 
@@ -12,7 +21,7 @@ public class Principal {
         ADRESS = "https://parallelum.com.br/fipe/api/v1/";
     }
 
-    public void showMenu(){
+    public void showMenu() {
         System.out.println("""
                 What are you looking for?
                 1 - car
@@ -24,21 +33,26 @@ public class Principal {
         scanner.nextLine();
 
         String vehicle = "";
-        switch (userVehicle){
+        switch (userVehicle) {
             case 1:
-                vehicle = "carro";
+                vehicle = "carros";
                 break;
             case 2:
-                vehicle = "moto";
+                vehicle = "motos";
                 break;
             case 3:
-                vehicle = "caminhao";
+                vehicle = "caminhoes";
                 break;
             default:
                 System.out.println("burro");
                 break;
         }
 
-        System.out.println(vehicle);
+        TypeReference<List<DataVehicle>> vehicleList = new TypeReference<List<DataVehicle>>() {};
+
+        var json = apiUsage.getData(ADRESS + vehicle + "/marcas");
+        List<DataVehicle> vehicles = convertData.getData(json, vehicleList);
+
+        vehicles.forEach(System.out::println);
     }
 }
