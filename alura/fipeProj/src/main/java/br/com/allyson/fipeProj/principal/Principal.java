@@ -2,14 +2,18 @@ package br.com.allyson.fipeProj.principal;
 
 import br.com.allyson.fipeProj.model.DataModel;
 import br.com.allyson.fipeProj.model.DataVehicle;
+import br.com.allyson.fipeProj.model.DataYear;
+import br.com.allyson.fipeProj.model.Vehicle;
 import br.com.allyson.fipeProj.service.ApiUsage;
 import br.com.allyson.fipeProj.service.ConvertData;
 import tools.jackson.core.type.TypeReference;
 
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class Principal {
     private ApiUsage apiUsage = new ApiUsage();
@@ -77,5 +81,27 @@ public class Principal {
                 .forEach(m ->{
                     System.out.println("Code: " + m.code() + " Name: " + m.nome());
                 });
+
+        System.out.println("Type the chosen vehicle`s code");
+        int vFinal = scanner.nextInt();
+        scanner.nextLine();
+
+        TypeReference<List<DataYear>> vYearList = new TypeReference<List<DataYear>>() {};
+
+        json = apiUsage.getData(ADRESS + vehicle + "/marcas/" + bChoose + "/modelos/" + vFinal + "/anos/");
+        List<DataYear> vYears = convertData.getData(json, vYearList); // storaging all years
+
+        int numOfYears = vYears.toArray().length;
+
+        List<DataYear> finalYear = vYears.stream()
+                .collect(Collectors.toList());
+
+        for(int i = 0; i<numOfYears; i++){
+            json = apiUsage.getData(ADRESS + vehicle + "/marcas/" + bChoose + "/modelos/" + vFinal + "/anos/" + finalYear.get(i).getDate());
+            Vehicle vehiclesFinal = convertData.getData(json, Vehicle.class);
+
+            System.out.println(vehiclesFinal.getValue() + "|" + vehiclesFinal.getBrand() + "|" + vehiclesFinal.getModel());
+        }
+
     }
 }
