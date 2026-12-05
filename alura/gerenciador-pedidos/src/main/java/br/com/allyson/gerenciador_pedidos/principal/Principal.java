@@ -8,6 +8,8 @@ import br.com.allyson.gerenciador_pedidos.repositories.PedidoRepository;
 import br.com.allyson.gerenciador_pedidos.repositories.ProdutoRepository;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Principal {
@@ -24,20 +26,17 @@ public class Principal {
     }
 
     public void exibeMenu(){
-        System.out.println("Crie seu pedido, passe o nome do produto");
-        String nome = scanner.nextLine();
-        System.out.println("Agora o preco");
-        Double preco = scanner.nextDouble();
+        Categoria categoriaEletronicos = new Categoria("Eletrônicos");
+        Categoria categoriaLivros = new Categoria("Livros");
 
-        Produto produto = new Produto(nome,preco);
-        produtoRepository.save(produto);
+        Produto produto1 = new Produto("Notebook", 3500.0, categoriaEletronicos);
+        Produto produto2 = new Produto("Smartphone", 2500.0, categoriaEletronicos);
+        Produto produto3 = new Produto("Livro de Java", 100.0, categoriaLivros);
+        Produto produto4 = new Produto("Livro de Spring Boot", 150.0, categoriaLivros);
 
-        LocalDate data = LocalDate.now();
-        Pedido pedido = new Pedido(data);
-        pedidoRepository.save(pedido);
+        categoriaEletronicos.setProdutos(List.of(produto1, produto2));
+        categoriaLivros.setProdutos(List.of(produto3, produto4));
 
-        String categoriaNome = "hamburgi";
-        Categoria categoria = new Categoria(categoriaNome);
-        categoriaRepository.save(categoria);
+        categoriaRepository.saveAll(List.of(categoriaEletronicos, categoriaLivros));
     }
 }
