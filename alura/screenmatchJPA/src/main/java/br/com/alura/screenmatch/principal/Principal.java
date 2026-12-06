@@ -37,6 +37,7 @@ public class Principal {
                     1 - Buscar séries
                     2 - Buscar episódios
                     3 - Listar episódios
+                    4 - Buscar serie por titulo
                     
                     0 - Sair                                 
                     """;
@@ -54,6 +55,9 @@ public class Principal {
                     break;
                 case 3:
                     listarSeriesBuscados();
+                    break;
+                case 4:
+                    buscarSeriePorTitulo();
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -117,5 +121,17 @@ public class Principal {
         series.stream()
                 .sorted(Comparator.comparing(Serie::getGenero))
                 .forEach(System.out::println);
+    }
+
+    private void buscarSeriePorTitulo() {
+        System.out.println("Digite o nome da série para busca");
+        var nomeSerie = leitura.nextLine();
+        Optional<Serie> serieBuscada = repository.findByTituloContainingIgnoreCase(nomeSerie);
+
+        if(serieBuscada.isPresent()){
+            System.out.println("Dados da serie: " + serieBuscada.get());
+        } else {
+            System.out.println("vsf");
+        }
     }
 }
