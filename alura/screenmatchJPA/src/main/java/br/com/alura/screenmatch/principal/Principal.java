@@ -39,6 +39,7 @@ public class Principal {
                     3 - Listar episódios
                     4 - Buscar serie por titulo
                     5 - Buscar serie por ator
+                    6 - Buscar top 10 series
                     
                     0 - Sair                                 
                     """;
@@ -62,6 +63,9 @@ public class Principal {
                     break;
                 case 5:
                     buscarSeriesPorAtor();
+                    break;
+                case 6:
+                    buscarTop5Series();
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -147,6 +151,11 @@ public class Principal {
         Double avaliacao = leitura.nextDouble();
 
         List<Serie> seriesEncontradas = repository.findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(nomeAtor, avaliacao);
-        seriesEncontradas.forEach(s -> System.out.println(s.getTitulo()));
+        seriesEncontradas.forEach(s -> System.out.println(s.getTitulo() + s.getAvaliacao()));
+    }
+
+    private void buscarTop5Series() {
+        List<Serie> serieTop = repository.findTop5ByOrderByAvaliacaoDesc();
+        serieTop.forEach(s -> System.out.println(s.getTitulo() + s.getAvaliacao()));
     }
 }
