@@ -38,6 +38,7 @@ public class Principal {
                     5 - Buscar serie por ator
                     6 - Buscar top 10 series
                     7 - Buscar por categoria
+                    8 - Buscar por num max de temporadas
                     
                     0 - Sair                                 
                     """;
@@ -67,6 +68,9 @@ public class Principal {
                     break;
                 case 7:
                     buscarSeriesPorCategoria();
+                    break;
+                case 8:
+                    buscarSeriesPorTemporadasMaxima();
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -168,5 +172,16 @@ public class Principal {
 
         List<Serie> seriesPorCategoria = repository.findByGenero(categoria);
         seriesPorCategoria.forEach(s -> System.out.println(s.getTitulo() + s.getAvaliacao()));
+    }
+
+    private void buscarSeriesPorTemporadasMaxima() {
+        System.out.println("Digite o numero de temporadas para busca");
+        Integer numTemporada = leitura.nextInt();
+
+        System.out.println("Digite a nota minima da serie para busca");
+        Double avaliacao = leitura.nextDouble();
+
+        List<Serie> seriesPorTemporada = repository.findByTotalTemporadasLessThanEqualAndAvaliacaoGreaterThan(numTemporada,avaliacao);
+        seriesPorTemporada.forEach(s -> System.out.println(s.getTitulo() + s.getAvaliacao()));
     }
 }
