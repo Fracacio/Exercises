@@ -23,6 +23,8 @@ public class Principal {
 
     private List<Serie> series = new ArrayList<>();
 
+    private Optional<Serie> serieBusca;
+
     public Principal(SerieRepository repository) {
         this.repository = repository;
     }
@@ -40,6 +42,7 @@ public class Principal {
                     7 - Buscar por categoria
                     8 - Buscar por num max de temporadas
                     9 - Buscar por trecho do nome de episodio
+                    10 - Exibir melhores episodios por serie
                     
                     0 - Sair                                 
                     """;
@@ -75,6 +78,9 @@ public class Principal {
                     break;
                 case 9:
                     buscarEpisodioPorTrecho();
+                    break;
+                case 10:
+                    topEpisodioPorSerie();
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -143,10 +149,10 @@ public class Principal {
     private void buscarSeriePorTitulo() {
         System.out.println("Digite o nome da série para busca");
         var nomeSerie = leitura.nextLine();
-        Optional<Serie> serieBuscada = repository.findByTituloContainingIgnoreCase(nomeSerie);
+        serieBusca = repository.findByTituloContainingIgnoreCase(nomeSerie);
 
-        if(serieBuscada.isPresent()){
-            System.out.println("Dados da serie: " + serieBuscada.get());
+        if(serieBusca.isPresent()){
+            System.out.println("Dados da serie: " + serieBusca.get());
         } else {
             System.out.println("vsf");
         }
@@ -195,5 +201,14 @@ public class Principal {
         List<Episodio> episodiosEncontrados = repository.episodiosPorTrecho(trechoEpisodio);
 
         episodiosEncontrados.forEach(s -> System.out.println(s.getSerie().getTitulo() + " " + s.getTitulo()));
+    }
+
+    private void topEpisodioPorSerie() {
+        buscarSeriePorTitulo();
+        if(serieBusca.isPresent()){
+            Serie serie = serieBusca.get();
+            List<Episodio> topEpisodios = repository.topEpisodiosPorSerie(serie);
+            topEpisodios.forEach(s -> System.out.println(s.getSerie().getTitulo() + " " + s.getTitulo()));
+        }
     }
 }
