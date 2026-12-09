@@ -19,6 +19,6 @@ public interface SerieRepository extends JpaRepository<Serie, Long> {
 
     List<Serie> findByTotalTemporadasLessThanEqualAndAvaliacaoGreaterThan(Integer totalTemporadasIsLessThan, double avaliacaoIsGreaterThan);
 
-    @Query(value = "select * from series WHERE series.total_temporadas <= 5 AND series.avaliacao >= 7.5", nativeQuery = true)
-    List<Serie> seriesPorTemporadaEAvaliacao();
+    @Query("select s from Serie s WHERE s.totalTemporadas <= :totalTemporadas AND s.avaliacao >= :avaliacao")
+    List<Serie> seriesPorTemporadaEAvaliacao(Integer totalTemporadas, double avaliacao);
 }
