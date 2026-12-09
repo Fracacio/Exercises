@@ -181,7 +181,7 @@ public class Principal {
         System.out.println("Digite a nota minima da serie para busca");
         Double avaliacao = leitura.nextDouble();
 
-        List<Serie> seriesPorTemporada = repository.findByTotalTemporadasLessThanEqualAndAvaliacaoGreaterThan(numTemporada,avaliacao);
+        List<Serie> seriesPorTemporada = repository.seriesPorTemporadaEAvaliacao();
         seriesPorTemporada.forEach(s -> System.out.println(s.getTitulo() + s.getAvaliacao()));
     }
 }
