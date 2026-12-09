@@ -39,6 +39,7 @@ public class Principal {
                     6 - Buscar top 10 series
                     7 - Buscar por categoria
                     8 - Buscar por num max de temporadas
+                    9 - Buscar por trecho do nome de episodio
                     
                     0 - Sair                                 
                     """;
@@ -71,6 +72,9 @@ public class Principal {
                     break;
                 case 8:
                     buscarSeriesPorTemporadasMaxima();
+                    break;
+                case 9:
+                    buscarEpisodioPorTrecho();
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -183,5 +187,13 @@ public class Principal {
 
         List<Serie> seriesPorTemporada = repository.seriesPorTemporadaEAvaliacao(numTemporada,avaliacao);
         seriesPorTemporada.forEach(s -> System.out.println(s.getTitulo() + s.getAvaliacao()));
+    }
+
+    private void buscarEpisodioPorTrecho() {
+        System.out.println("Digite o nome do episódio para busca");
+        var trechoEpisodio = leitura.nextLine();
+        List<Episodio> episodiosEncontrados = repository.episodiosPorTrecho(trechoEpisodio);
+
+        episodiosEncontrados.forEach(s -> System.out.println(s.getSerie().getTitulo() + " " + s.getTitulo()));
     }
 }
