@@ -43,6 +43,7 @@ public class Principal {
                     8 - Buscar por num max de temporadas
                     9 - Buscar por trecho do nome de episodio
                     10 - Exibir melhores episodios por serie
+                    11 - buscar episodios apartir de uma data
                     
                     0 - Sair                                 
                     """;
@@ -81,6 +82,9 @@ public class Principal {
                     break;
                 case 10:
                     topEpisodioPorSerie();
+                    break;
+                case 11:
+                    buscarEpisodiosPorData();
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -209,6 +213,20 @@ public class Principal {
             Serie serie = serieBusca.get();
             List<Episodio> topEpisodios = repository.topEpisodiosPorSerie(serie);
             topEpisodios.forEach(s -> System.out.println(s.getSerie().getTitulo() + " " + s.getTitulo()));
+        }
+    }
+
+    private void buscarEpisodiosPorData() {
+        buscarSeriePorTitulo();
+        if(serieBusca.isPresent()){
+            Serie serie = serieBusca.get();
+            System.out.println("diz o ano ai pai");
+            var anoLancamento = leitura.nextInt();
+            leitura.nextLine();
+
+            List<Episodio> episodiosAno = repository.episodiosPorSerieEAno(serie, anoLancamento);
+
+            episodiosAno.forEach(s -> System.out.println(s.getSerie().getTitulo() + " " + s.getTitulo()));
         }
     }
 }
