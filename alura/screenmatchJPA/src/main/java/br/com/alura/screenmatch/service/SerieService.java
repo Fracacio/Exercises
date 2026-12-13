@@ -22,6 +22,9 @@ public class SerieService {
         return converteDados(repository.findTop5ByOrderByAvaliacaoDesc());
     }
 
+    public List<SerieDTO> obterLancamentos() {
+        return converteDados(repository.findTop5ByOrderByEpisodiosDataLancamentoDesc());
+    }
 
     private List<SerieDTO> converteDados(List<Serie> series){
         return series.stream()
