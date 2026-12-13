@@ -18,4 +18,12 @@ public class SerieController {
     public List<SerieDTO> obterSeries() {
         return service.obterTodasAsSeries();
     }
+
+    @GetMapping("/series/top5")
+    public List<SerieDTO> obterTop5Series(){
+        return service.obterTop5Series();
+    }
+
+
+
 }
