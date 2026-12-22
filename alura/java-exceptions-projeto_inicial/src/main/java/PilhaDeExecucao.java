@@ -11,8 +11,11 @@ public class PilhaDeExecucao {
         System.out.println("[Inicio] - metodo2");
 
         Usuario usuario = new Usuario("Vinicius");
-        System.out.println(usuario.nome);
-
+        try {
+            System.out.println(usuario.nome);
+        } catch(NullPointerException ex){
+            System.out.println("usuario nao encontrado da silva");
+        }
         System.out.println("[Fim] - metodo2");
     }
 
