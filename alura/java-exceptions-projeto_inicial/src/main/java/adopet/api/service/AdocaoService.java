@@ -44,12 +44,8 @@ public class AdocaoService {
 
     public void aprovar(AprovarAdocaoDTO dto){
         Adocao adocao = adocaoRepository.getReferenceById(dto.idAdocao());
-        try {
-            adocao.marcarComoAprovada();
-            adocao.getPet().marcarComoAdotado();
-        } catch (EntityNotFoundException ex) {
-            System.out.println("adocao nao encontrado chefia");
-        }
+        adocao.marcarComoAprovada();
+        adocao.getPet().marcarComoAdotado();
     }
 
     public void reprovar(ReprovarAdocaoDTO dto){
