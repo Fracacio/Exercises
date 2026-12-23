@@ -40,17 +40,17 @@ public class AdocaoService {
         Tutor tutor = tutorRepository.getReferenceById(dto.idTutor());
 
         if(pet.getAdotado()){
-
+            throw new IllegalStateException("Pet ja adotado");
         }
 
         Boolean petAdocaoEmAndamento = adocaoRepository.existsByPetIdAndStatus(dto.idPet(), StatusAdocao.AGUARDANDO_AVALIACAO);
         if(petAdocaoEmAndamento){
-
+            throw new UnsupportedOperationException("Pet com adocao em andamento");
         }
 
         Integer tutorAdocoes = adocaoRepository.countByTutorIdAndStatus(dto.idTutor(), StatusAdocao.APROVADO);
         if(tutorAdocoes == 2){
-
+            throw new IllegalStateException("Tutor com maxima de adocoes");
         }
         adocaoRepository.save(new Adocao(tutor,pet, dto.motivo()));
     }
