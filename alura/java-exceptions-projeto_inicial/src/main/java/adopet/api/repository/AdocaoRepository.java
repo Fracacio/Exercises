@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface AdocaoRepository extends JpaRepository<Adocao,Long> {
 
-    Boolean existsPetIdAndStatus(@NotNull Long aLong, StatusAdocao statusAdocao);
+    Boolean existsByPetIdAndStatus(@NotNull Long aLong, StatusAdocao statusAdocao);
 
     Integer countByTutorIdAndStatus(@NotNull Long aLong, StatusAdocao statusAdocao);
 }
