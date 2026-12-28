@@ -1,0 +1,7 @@
+services:
+  postgres:
+    image: postgres:15.20-trixie
+    environment:
+      POSTGRES_PASSWORD: VeryPass1
+    ports:
+      - '5432:5432'
