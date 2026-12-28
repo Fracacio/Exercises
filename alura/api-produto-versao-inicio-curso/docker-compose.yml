@@ -5,3 +5,11 @@ services:
       POSTGRES_PASSWORD: VeryPass1
     ports:
       - '5432:5432'
+
+  localstack:
+    image: localstack/localstack
+    environment:
+      LOCALSTACK_AUTH_TOKEN: ls-CiMeVuBE-sAgo-KUCu-5711-0744LagI1710
+    ports:
+      - '4566:4566'
+      - '4510-4559:4510-4559'
