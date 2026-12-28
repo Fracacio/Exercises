@@ -2,9 +2,14 @@ services:
   postgres:
     image: postgres:15.20-trixie
     environment:
-      POSTGRES_PASSWORD: VeryPass1
+      POSTGRES_PASSWORD: &postgres_password VeryPass1
     ports:
       - '5433:5432'
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
 
   localstack:
     image: localstack/localstack
@@ -33,13 +38,21 @@ services:
     ports:
       - '9411:9411'
 
-  appi-produto:
+  api-produto:
     image: api-produto
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/postgres
+      SPRING_DATASOURCE_PASSWORD: *postgres_password
     ports:
-      - '8079:8080'
+      - '8081:8080'
     depends_on:
-      - postgres
-      - localstack
-      - rabbitmq
-      - redis
-      - zipkin
+      postgres:
+        condition: service_healthy
+      localstack:
+        condition: service_started
+      rabbitmq:
+        condition: service_started
+      redis:
+        condition: service_started
+      zipkin:
+        condition: service_started
