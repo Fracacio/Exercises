@@ -32,3 +32,14 @@ services:
     image: openzipkin/zipkin
     ports:
       - '9411:9411'
+
+  appi-produto:
+    image: api-produto
+    ports:
+      - '8079:8080'
+    depends_on:
+      - postgres
+      - localstack
+      - rabbitmq
+      - redis
+      - zipkin
